@@ -22,4 +22,10 @@ RandomObjectByInteger( CS5, 1 );
 #! *
 RandomMorphismByInteger( CS5, 1 );;
 
+LoadPackage( "LinearClosuresForCAP", false );;
+compare_func := function( g, h ) return UnderlyingGroupElement( g ) < UnderlyingGroupElement( h ); end;;
+ZZZ := HomalgRingOfIntegers();;
+ZCG := LinearClosure( ZZZ, CS5, compare_func );;
+CanCompute( ZCG, "RandomMorphismByInteger" );
+#! true
 #! @EndExample

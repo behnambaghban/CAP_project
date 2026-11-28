@@ -29,10 +29,13 @@ end : CategoryFilter := IsTerminalCategory );
 
 ##
 AddDerivationToCAP( RandomObjectByInteger,
-        "Construct a random object",
+        "RandomObjectByInteger using SetOfObjectsOfCategory",
         [ [ SetOfObjectsOfCategory, 1 ] ],
+
   function( cat, n ) # n will be ignored
+
     return Random( SetOfObjectsOfCategory( cat ) );
+
 end : CategoryFilter := IsObjectFiniteCategory );
 
 ###########################
@@ -88,8 +91,11 @@ end : CategoryFilter := IsFiniteCategory );
 AddDerivationToCAP( RandomMorphismByInteger,
         "RandomMorphismByInteger using SetOfMorphismsOfFiniteCategory",
         [ [ SetOfMorphismsOfFiniteCategory, 1 ] ],
-  function ( cat, n )
+
+  function( cat, n )
+
     return Random( SetOfMorphismsOfFiniteCategory( cat ) );
+
 end : CategoryFilter := IsFiniteCategory );
 
 ##
@@ -97,10 +103,14 @@ AddDerivationToCAP( RandomMorphismByInteger,
         "RandomMorphismByInteger using SetOfMorphismsOfFiniteCategory",
         [ [ RandomObjectByInteger, 2 ],
           [ MorphismsOfExternalHom, 1 ] ],
-  function ( cat, n )
+
+  function( cat, n )
     local S, R;
+
     S := RandomObjectByInteger( cat, n );
+
     R := RandomObjectByInteger( cat, n );
+
     return Random( MorphismsOfExternalHom( cat, S, R ) );
 end : CategoryFilter := IsObjectFiniteCategory ); # This looks absolutely dubious
 
@@ -109,9 +119,12 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
         "RandomMorphismWithFixedSourceByInteger using RandomObjectByInteger and MorphismsOfExternalHom",
         [ [ RandomObjectByInteger, 1 ],
           [ MorphismsOfExternalHom, 1 ] ],
-  function ( cat, S, n )
-  local R;
-  R := RandomObjectByInteger( cat, n );
+
+  function( cat, S, n )
+    local R;
+
+    R := RandomObjectByInteger( cat, n );
+
     return Random( MorphismsOfExternalHom( cat, S, R ) );
 end : CategoryFilter := IsFiniteCategory ); # Do I have to add a `CanCompute( RandomObjectByInteger )` here?
 
@@ -120,18 +133,26 @@ AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
         "RandomMorphismWithFixedRangeByInteger using RandomObjectByInteger and MorphismsOfExternalHom",
         [ [ RandomObjectByInteger, 1 ],
           [ MorphismsOfExternalHom, 1 ] ],
-  function ( cat, R, n )
-  local S;
-  S := RandomObjectByInteger( cat, n );
+
+  function( cat, R, n )
+
+    local S;
+
+    S := RandomObjectByInteger( cat, n );
+
     return Random( MorphismsOfExternalHom( cat, S, R ) );
+
 end : CategoryFilter := IsFiniteCategory );
 
 ##
 AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
         "RandomMorphismWithFixedSourceAndRangeByInteger using RandomObjectByInteger and MorphismsOfExternalHom",
         [ [ MorphismsOfExternalHom, 1 ] ],
-  function ( cat, S, R, n )
+
+  function( cat, S, R, n )
+
     return Random( MorphismsOfExternalHom( cat, S, R ) );
+
 end : CategoryFilter := IsFiniteCategory );
 
 AddDerivationToCap( RandomMorphismWithFixedSourceAndRangeByInteger,

@@ -20,9 +20,10 @@ CanCompute( CS5, "RandomObjectByInteger" );
 #! true
 CanCompute( CS5, "RandomMorphismByInteger" );
 #! true
-RandomObjectByInteger( CS5, 1 );
+obj1 := RandomObjectByInteger( CS5, 1 );
 #! *
 RandomMorphismByInteger( CS5, 1 );;
+RandomMorphismWithFixedSourceByInteger( CS5, obj1, 1 );;
 LoadPackage( "LinearClosuresForCAP", false );
 #! true
 compare_func := function( g, h ) return UnderlyingGroupElement( g ) < UnderlyingGroupElement( h ); end;;
@@ -30,4 +31,8 @@ ZZZ := HomalgRingOfIntegers();;
 ZCG := LinearClosure( ZZZ, CS5, compare_func );;
 CanCompute( ZCG, "RandomMorphismByInteger" );
 #! true
+obj2 := RandomObjectByInteger( ZCG, 1 );
+#! LinearClosureObject(*)
+RandomMorphismWithFixedByInteger( ZCG, 1 );;
+RandomMorphismWithFixedRangeByInteger( ZCG, obj2, obj2, 1 );;
 #! @EndExample

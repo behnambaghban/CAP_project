@@ -155,16 +155,17 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
 
 end : CategoryFilter := IsFiniteCategory );
 
-AddDerivationToCap( RandomMorphismWithFixedSourceAndRangeByInteger,
+##
+AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
       "RandomMorphismWithFixedSourceAndRangeByInteger using HomStructure in RangeCategory",
-      [ [ RangeCategoryOfHomomorphismStructure, 1 ],
+      [ # [ RangeCategoryOfHomomorphismStructure, 1 ], # the automation does not recognize this precondition
         [ DistinguishedObjectOfHomomorphismStructure, 1],
         [ HomomorphismStructureOnObjects, 1 ],
-        [ RandomMorphismWithFixedSourceAndRangeByInteger, 1 ], # In the RangeCategory
+        [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
         [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ] ],
 
-  function( cat, S, R )
-    local Dobj, Rcat, HSR;
+  function( cat, S, R, n )
+    local Rcat, Dobj, HSR, mor;
 
     Rcat := RangeCategoryOfHomomorphismStructure( cat );
 
@@ -172,7 +173,7 @@ AddDerivationToCap( RandomMorphismWithFixedSourceAndRangeByInteger,
 
     HSR := HomomorphismStructureOnObjects( S, R );
 
-    mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR );
+    mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
 
     return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( S, R, mor );
 

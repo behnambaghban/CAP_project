@@ -134,6 +134,29 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
     return Random( MorphismsOfExternalHom( cat, S, R ) );
 end : CategoryFilter := IsFiniteCategory );
 
+AddDerivationToCap( RandomMorphismWithFixedSourceAndRangeByInteger,
+      "RandomMorphismWithFixedSourceAndRangeByInteger using HomStructure in RangeCategory",
+      [ [ RangeCategoryOfHomomorphismStructure, 1 ],
+        [ DistinguishedObjectOfHomomorphismStructure, 1],
+        [ HomomorphismStructureOnObjects, 1 ],
+        [ RandomMorphismWithFixedSourceAndRangeByInteger, 1 ], # In the RangeCategory
+        [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ] ],
+
+  function( cat, S, R )
+    local Dobj, Rcat, HSR;
+
+    Rcat := RangeCategoryOfHomomorphismStructure( cat );
+
+    Dobj := DistinguishedObjectOfHomomorphismStructure( cat );
+
+    HSR := HomomorphismStructureOnObjects( S, R );
+
+    mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR );
+
+    return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( S, R, mor );
+
+end : CategoryFilter := IsEquippedWithHomomorphismStructure )
+
 ###########################
 ##
 ## In a finitely presented category

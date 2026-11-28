@@ -6,8 +6,10 @@
 
 #! @Example
 
-LoadPackage( "CAP", false );;
-LoadPackage( "GroupsAsCategoriesForCAP", false );;
+LoadPackage( "CAP", false );
+#! true
+LoadPackage( "GroupsAsCategoriesForCAP", false );
+#1 true
 S5 := SymmetricGroup( 5 );; SetName( S5, "S5" );;
 CS5 := GroupAsCategory( S5 );;
 IsCapCategory( CS5 );
@@ -21,8 +23,8 @@ CanCompute( CS5, "RandomMorphismByInteger" );
 RandomObjectByInteger( CS5, 1 );
 #! *
 RandomMorphismByInteger( CS5, 1 );;
-
-LoadPackage( "LinearClosuresForCAP", false );;
+LoadPackage( "LinearClosuresForCAP", false );
+#! true
 compare_func := function( g, h ) return UnderlyingGroupElement( g ) < UnderlyingGroupElement( h ); end;;
 ZZZ := HomalgRingOfIntegers();;
 ZCG := LinearClosure( ZZZ, CS5, compare_func );;

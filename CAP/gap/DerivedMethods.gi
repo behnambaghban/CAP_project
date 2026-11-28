@@ -112,7 +112,8 @@ AddDerivationToCAP( RandomMorphismByInteger,
     R := RandomObjectByInteger( cat, n );
 
     return Random( MorphismsOfExternalHom( cat, S, R ) );
-end : CategoryFilter := IsObjectFiniteCategory ); # This looks absolutely dubious
+
+end : CategoryFilter := IsObjectFiniteCategory );
 
 ##
 AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
@@ -126,7 +127,8 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
     R := RandomObjectByInteger( cat, n );
 
     return Random( MorphismsOfExternalHom( cat, S, R ) );
-end : CategoryFilter := IsFiniteCategory ); # Do I have to add a `CanCompute( RandomObjectByInteger )` here?
+
+end : CategoryFilter := IsFiniteCategory );
 
 ##
 AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,

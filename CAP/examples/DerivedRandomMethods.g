@@ -33,6 +33,7 @@ CanCompute( ZCG, "RandomMorphismByInteger" );
 #! true
 obj2 := RandomObjectByInteger( ZCG, 1 );
 #! LinearClosureObject(*)
-RandomMorphismWithFixedByInteger( ZCG, 1 );;
-RandomMorphismWithFixedRangeByInteger( ZCG, obj2, obj2, 1 );;
+RandomMorphismByInteger( ZCG, 1 );;
+RandomMorphismWithFixedRangeByInteger( ZCG, obj2, 1 );;
+RandomMorphismWithFixedSourceAndRangeByInteger( ZCG, obj2, obj2, 1 );;
 #! @EndExample

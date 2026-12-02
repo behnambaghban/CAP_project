@@ -98,6 +98,49 @@ AddDerivationToCAP( RandomMorphismByInteger,
 
 end : CategoryFilter := IsFiniteCategory );
 
+##
+AddDerivationToCAP( RandomMorphismByInteger,
+        "RandomMorphismByInteger using SetOfMorphismsOfFiniteCategory",
+        [ [ RandomObjectByInteger, 2*n ],
+          [ RandomMorphismWithFixedSourceAndRangeByInteger, n ] ],
+
+  function( cat, n )
+    local S, R, mor, i, tmp, bor;
+
+    if not (#
+      IsInt( n ) and
+      n >= 0 ) then
+
+      # COVERAGE_IGNORE_NEXT_LINE
+      Error( "the integer passed to 'RandomMorphismByInteger' in ", Name( cat ), " must be a non-negative integer!\n" );
+
+    fi;
+
+    for i in [ 0 .. n ] do
+
+      S := RandomObjectByInteger( cat, n );
+
+      R := RandomObjectByInteger( cat, n );
+
+      bor := BreakOnError;
+
+      BreakOnError := false;
+
+      tmp := CALL_WITH_CATCH( RandomMorphismWithFixedSourceAndRangeByInteger, [ cat, S, R, n ] );
+
+      BreakOnError := true;
+
+      if tmp[1] then
+
+        return tmp[2];
+
+      fi;
+
+    od;
+
+    return IdentityMorphism( RandomObjectByInteger( cat, n ) );
+
+end : CategoryFilter := IsFiniteCategory );
 
 ##
 AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,

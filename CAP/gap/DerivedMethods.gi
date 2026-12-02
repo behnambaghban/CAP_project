@@ -110,7 +110,7 @@ AddDerivationToCAP( RandomMorphismByInteger,
         ],
 
   function( cat, n )
-    local S, R, Rcat, Dobj, HSR, mor, i, tmp;
+    local S, R, Rcat, Dobj, HSR, mor, i;
 
     if not (#
       IsInt( n ) and
@@ -250,7 +250,7 @@ end :
 
 ##
 AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
-      "RandomMorphismWithFixedSourceAndRangeByInteger using HomStructure in RangeCategory",
+      "RandomMorphismWithFixedSourceAndRangeByInteger using RangeCategoryOfHomomorphismStructure",
       [ [ DistinguishedObjectOfHomomorphismStructure, 1],
         [ HomomorphismStructureOnObjects, 1 ],
         [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],

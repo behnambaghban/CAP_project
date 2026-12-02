@@ -100,7 +100,7 @@ end : CategoryFilter := IsFiniteCategory );
 
 ##
 AddDerivationToCAP( RandomMorphismByInteger,
-        "RandomMorphismByInteger using SetOfMorphismsOfFiniteCategory",
+        "RandomMorphismByInteger using RangeCategoryOfHomomorphismStructure",
         [ [ RandomObjectByInteger, 2*n ],
           [ DistinguishedObjectOfHomomorphismStructure, 1],
           [ HomomorphismStructureOnObjects, 1 ],

@@ -101,12 +101,13 @@ end : CategoryFilter := IsFiniteCategory );
 ##
 AddDerivationToCAP( RandomMorphismByInteger,
         "RandomMorphismByInteger using RangeCategoryOfHomomorphismStructure",
-        [ [ RandomObjectByInteger, 2*n ],
+        [ [ RandomObjectByInteger, 5 ],
           [ DistinguishedObjectOfHomomorphismStructure, 1],
-          [ HomomorphismStructureOnObjects, 1 ],
-          [ IsHomSetInhabited, n, RangeCategoryOfHomomorphismStructure ],
-          [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
-          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ],
+          [ HomomorphismStructureOnObjects, 2 ],
+          [ IdentityMorphism, 1 ],
+          [ IsHomSetInhabited, 2 ],
+          [ RandomMorphismWithFixedSourceAndRangeByInteger, 2, RangeCategoryOfHomomorphismStructure ],
+          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 2 ],
         ],
 
   function( cat, n )
@@ -152,12 +153,13 @@ end :
 ##
 AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
         "RandomMorphismByInteger using RangeCategoryOfHomomorphismStructure",
-        [ [ RandomObjectByInteger, n ],
+        [ [ RandomObjectByInteger, 2 ],
           [ DistinguishedObjectOfHomomorphismStructure, 1],
-          [ HomomorphismStructureOnObjects, 1 ],
-          [ IsHomSetInhabited, n, RangeCategoryOfHomomorphismStructure ],
-          [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
-          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ],
+          [ HomomorphismStructureOnObjects, 2 ],
+          [ IdentityMorphism, 1 ],
+          [ IsHomSetInhabited, 2 ],
+          [ RandomMorphismWithFixedSourceAndRangeByInteger, 2, RangeCategoryOfHomomorphismStructure ],
+          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 2 ],
         ],
 
   function( cat, S, n )
@@ -202,12 +204,13 @@ end :
 ##
 AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
         "RandomMorphismByInteger using RangeCategoryOfHomomorphismStructure",
-        [ [ RandomObjectByInteger, 2*n ],
+        [ [ RandomObjectByInteger, 2 ],
           [ DistinguishedObjectOfHomomorphismStructure, 1],
-          [ HomomorphismStructureOnObjects, 1 ],
-          [ IsHomSetInhabited, n, RangeCategoryOfHomomorphismStructure ],
-          [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
-          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ],
+          [ HomomorphismStructureOnObjects, 2 ],
+          [ IdentityMorphism, 1 ],
+          [ IsHomSetInhabited, 2 ],
+          [ RandomMorphismWithFixedSourceAndRangeByInteger, 2, RangeCategoryOfHomomorphismStructure ],
+          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 2 ],
         ],
 
   function( cat, R, n )
@@ -253,6 +256,7 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
       "RandomMorphismWithFixedSourceAndRangeByInteger using RangeCategoryOfHomomorphismStructure",
       [ [ DistinguishedObjectOfHomomorphismStructure, 1],
         [ HomomorphismStructureOnObjects, 1 ],
+        [ IsHomSetInhabited, 1 ],
         [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
         [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ] ],
 

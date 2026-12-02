@@ -154,7 +154,7 @@ AddDerivationToCAP( RandomMorphismByInteger,
         ],
 
   function( cat, n )
-    local S, R, Rcat, Dobj, HSR, mor, i, tmp, bor;
+    local S, R, Rcat, Dobj, HSR, mor, i, tmp;
 
     if not (#
       IsInt( n ) and
@@ -177,17 +177,9 @@ AddDerivationToCAP( RandomMorphismByInteger,
 
       HSR := HomomorphismStructureOnObjects( S, R );
 
-      bor := BreakOnError;
+      if IsHomSetInhabited( Dobj, HSR ) then
 
-      BreakOnError := false;
-
-      tmp := CALL_WITH_CATCH( RandomMorphismWithFixedSourceAndRangeByInteger, [ Rcat, Dobj, HSR, n ] );
-
-      BreakOnError := true;
-
-      if tmp[1] then
-
-        mor := tmp[2];
+        mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
 
         return InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( S, R, mor );
 
@@ -218,8 +210,15 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
 
     HSR := HomomorphismStructureOnObjects( S, R );
 
-    # Might have errors here
-    mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
+    if not IsHomSetInhabited( Dobj, HSR ) then
+
+      Error( "ExternalHom of given objects is not inhabited" );
+
+    else
+
+      mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
+
+    fi;
 
     return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( S, R, mor );
 

@@ -137,7 +137,7 @@ AddDerivationToCAP( RandomMorphismByInteger,
 
         mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
 
-        return InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( S, R, mor );
+        return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( S, R, mor );
 
       fi;
 
@@ -160,7 +160,7 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
           [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ],
         ],
 
-  function( cat, n )
+  function( cat, S, n )
     local R, Rcat, Dobj, HSR, mor, i;
 
     if not (#
@@ -186,7 +186,7 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
 
         mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
 
-        return InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( S, R, mor );
+        return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( S, R, mor );
 
       fi;
 
@@ -210,7 +210,7 @@ AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
           [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ],
         ],
 
-  function( cat, n )
+  function( cat, R, n )
     local S, Rcat, Dobj, HSR, mor, i;
 
     if not (#
@@ -236,7 +236,7 @@ AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
 
         mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
 
-        return InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( S, R, mor );
+        return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( S, R, mor );
 
       fi;
 

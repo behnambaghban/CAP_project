@@ -143,6 +143,65 @@ AddDerivationToCAP( RandomMorphismByInteger,
 end : CategoryFilter := IsFiniteCategory );
 
 ##
+AddDerivationToCAP( RandomMorphismByInteger,
+        "RandomMorphismByInteger using SetOfMorphismsOfFiniteCategory",
+        [ [ RandomObjectByInteger, 2*n ],
+          [ DistinguishedObjectOfHomomorphismStructure, 1],
+          [ HomomorphismStructureOnObjects, 1 ],
+          [ IsHomSetInhabited, n, RangeCategoryOfHomomorphismStructure ],
+          [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
+          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ],
+        ],
+
+  function( cat, n )
+    local S, R, Rcat, Dobj, HSR, mor, i, tmp, bor;
+
+    if not (#
+      IsInt( n ) and
+      n >= 0 ) then
+
+      # COVERAGE_IGNORE_NEXT_LINE
+      Error( "the integer passed to 'RandomMorphismByInteger' in ", Name( cat ), " must be a non-negative integer!\n" );
+
+    fi;
+
+    Rcat := RangeCategoryOfHomomorphismStructure( cat );
+
+    Dobj := DistinguishedObjectOfHomomorphismStructure( cat );
+
+    for i in [ 0 .. n ] do
+
+      S := RandomObjectByInteger( cat, n );
+
+      R := RandomObjectByInteger( cat, n );
+
+      HSR := HomomorphismStructureOnObjects( S, R );
+
+      bor := BreakOnError;
+
+      BreakOnError := false;
+
+      tmp := CALL_WITH_CATCH( RandomMorphismWithFixedSourceAndRangeByInteger, [ Rcat, Dobj, HSR, n ] );
+
+      BreakOnError := true;
+
+      if tmp[1] then
+
+        mor := tmp[2];
+
+        return InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( S, R, mor );
+
+      fi;
+
+    od;
+
+    return IdentityMorphism( RandomObjectByInteger( cat, n ) );
+
+end :
+    CategoryGetters := rec( Rcat := RangeCategoryOfHomomorphismStructure ),
+    CategoryFilter := IsEquippedWithHomomorphismStructure );
+
+##
 AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
       "RandomMorphismWithFixedSourceAndRangeByInteger using HomStructure in RangeCategory",
       [ [ DistinguishedObjectOfHomomorphismStructure, 1],

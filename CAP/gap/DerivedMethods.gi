@@ -150,6 +150,105 @@ end :
     CategoryFilter := IsEquippedWithHomomorphismStructure );
 
 ##
+AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
+        "RandomMorphismByInteger using RangeCategoryOfHomomorphismStructure",
+        [ [ RandomObjectByInteger, n ],
+          [ DistinguishedObjectOfHomomorphismStructure, 1],
+          [ HomomorphismStructureOnObjects, 1 ],
+          [ IsHomSetInhabited, n, RangeCategoryOfHomomorphismStructure ],
+          [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
+          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ],
+        ],
+
+  function( cat, n )
+    local R, Rcat, Dobj, HSR, mor, i;
+
+    if not (#
+      IsInt( n ) and
+      n >= 0 ) then
+
+      # COVERAGE_IGNORE_NEXT_LINE
+      Error( "the integer passed to 'RandomMorphismByInteger' in ", Name( cat ), " must be a non-negative integer!\n" );
+
+    fi;
+
+    Rcat := RangeCategoryOfHomomorphismStructure( cat );
+
+    Dobj := DistinguishedObjectOfHomomorphismStructure( cat );
+
+    for i in [ 0 .. n ] do
+
+      R := RandomObjectByInteger( cat, n );
+
+      HSR := HomomorphismStructureOnObjects( S, R );
+
+      if IsHomSetInhabited( Dobj, HSR ) then
+
+        mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
+
+        return InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( S, R, mor );
+
+      fi;
+
+    od;
+
+    return IdentityMorphism( S );
+
+end :
+    CategoryGetters := rec( Rcat := RangeCategoryOfHomomorphismStructure ),
+    CategoryFilter := IsEquippedWithHomomorphismStructure );
+
+
+##
+AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
+        "RandomMorphismByInteger using RangeCategoryOfHomomorphismStructure",
+        [ [ RandomObjectByInteger, 2*n ],
+          [ DistinguishedObjectOfHomomorphismStructure, 1],
+          [ HomomorphismStructureOnObjects, 1 ],
+          [ IsHomSetInhabited, n, RangeCategoryOfHomomorphismStructure ],
+          [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
+          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ],
+        ],
+
+  function( cat, n )
+    local S, Rcat, Dobj, HSR, mor, i;
+
+    if not (#
+      IsInt( n ) and
+      n >= 0 ) then
+
+      # COVERAGE_IGNORE_NEXT_LINE
+      Error( "the integer passed to 'RandomMorphismByInteger' in ", Name( cat ), " must be a non-negative integer!\n" );
+
+    fi;
+
+    Rcat := RangeCategoryOfHomomorphismStructure( cat );
+
+    Dobj := DistinguishedObjectOfHomomorphismStructure( cat );
+
+    for i in [ 0 .. n ] do
+
+      S := RandomObjectByInteger( cat, n );
+
+      HSR := HomomorphismStructureOnObjects( S, R );
+
+      if IsHomSetInhabited( Dobj, HSR ) then
+
+        mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
+
+        return InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( S, R, mor );
+
+      fi;
+
+    od;
+
+    return IdentityMorphism( R );
+
+end :
+    CategoryGetters := rec( Rcat := RangeCategoryOfHomomorphismStructure ),
+    CategoryFilter := IsEquippedWithHomomorphismStructure );
+
+##
 AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
       "RandomMorphismWithFixedSourceAndRangeByInteger using HomStructure in RangeCategory",
       [ [ DistinguishedObjectOfHomomorphismStructure, 1],

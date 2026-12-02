@@ -9,7 +9,7 @@
 LoadPackage( "CAP", false );
 #! true
 LoadPackage( "GroupsAsCategoriesForCAP", false );
-#1 true
+#! true
 S5 := SymmetricGroup( 5 );; SetName( S5, "S5" );;
 CS5 := GroupAsCategory( S5 );;
 IsCapCategory( CS5 );

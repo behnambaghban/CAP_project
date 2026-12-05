@@ -98,6 +98,75 @@ AddDerivationToCAP( RandomMorphismByInteger,
 
 end : CategoryFilter := IsFiniteCategory );
 
+AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
+        "RandomMorphismByInteger using SetOfMorphismsOfFiniteCategory",
+        [ [ SetOfMorphismsOfFiniteCategory, 2 ] ],
+        
+  function( cat, S, n )
+    local morphisms, mor;
+    
+    morphisms := [ ];
+    
+    for mor in SetOfMorphismsOfFiniteCategory( cat ) do
+        
+        if Source( mor ) = S then
+            
+          Add( morphisms, mor );
+            
+        fi;
+        
+    od;
+    
+    return Random( morphisms );
+
+end : CategoryFilter := IsFiniteCategory );
+
+AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
+        "RandomMorphismByInteger using SetOfMorphismsOfFiniteCategory",
+        [ [ SetOfMorphismsOfFiniteCategory, 2 ] ],
+        
+  function( cat, R, n )
+    local morphisms, mor;
+      
+    morphisms := [ ];
+    
+    for mor in SetOfMorphismsOfFiniteCategory( cat ) do
+        
+        if Range( mor ) = R then
+            
+          Add( morphisms, mor );
+            
+        fi;
+        
+    od;
+    
+    return Random( morphisms );
+
+end : CategoryFilter := IsFiniteCategory );
+
+AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
+        "RandomMorphismByInteger using SetOfMorphismsOfFiniteCategory",
+        [ [ SetOfMorphismsOfFiniteCategory, 2 ] ],
+        
+  function( cat, S, R, n )
+    local morphisms, mor;
+    
+    morphisms := [ ];
+    
+    for mor in SetOfMorphismsOfFiniteCategory( cat ) do
+        
+        if Source( mor ) = S and Range( mor ) = R then
+            
+          Add( morphisms, mor );
+            
+        fi;
+        
+    od;
+    
+    return Random( morphisms );
+
+end : CategoryFilter := IsFiniteCategory );
+
 ###########################
 ##
 ## For a Category Equipped With Homomorphism Structure and RandomMorphism Methods in the Range Category

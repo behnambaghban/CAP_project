@@ -8,32 +8,52 @@
 
 LoadPackage( "CAP", false );
 #! true
-LoadPackage( "GroupsAsCategoriesForCAP", false );
+T := TerminalCategoryWithSingleObject( );
+#! TerminalCategoryWithSingleObject( )
+IsFiniteCategory( T );
 #! true
-S5 := SymmetricGroup( 5 );; SetName( S5, "S5" );;
-CS5 := GroupAsCategory( S5 );;
-IsCapCategory( CS5 );
+obj0 := RandomObjectByInteger( T, 1 );
+#! <A zero object in TerminalCategoryWithSingleObject( )>
+IsEmpty( MissingOperationsForConstructivenessOfCategory( T, "IsEquippedWithHomomorphismStructure" ) );
+#! false
+IsLocallyFiniteCategory( T );
 #! true
-HasIsObjectFiniteCategory( CS5 ) and IsObjectFiniteCategory( CS5 );
+IsWellDefined( RandomMorphismWithFixedSourceByInteger( T, obj0, 1 ) );
 #! true
-CanCompute( CS5, "RandomObjectByInteger" );
+LoadPackage( "MonoidalCategories", false);
 #! true
-CanCompute( CS5, "RandomMorphismByInteger" );
+T := TerminalCategoryWithSingleObject();;
+IsEmpty( MissingOperationsForConstructivenessOfCategory( T, "IsEquippedWithHomomorphismStructure" ) );
 #! true
-obj1 := RandomObjectByInteger( CS5, 1 );
-#! *
-RandomMorphismByInteger( CS5, 1 );;
-RandomMorphismWithFixedSourceByInteger( CS5, obj1, 1 );;
-LoadPackage( "LinearClosuresForCAP", false );
+obj0 := RandomObjectByInteger( T, 1 );;
+IsWellDefined( RandomMorphismWithFixedSourceAndRangeByInteger( T, obj0, obj0, 1 ) );
 #! true
-compare_func := function( g, h ) return UnderlyingGroupElement( g ) < UnderlyingGroupElement( h ); end;;
-ZZZ := HomalgRingOfIntegers();;
-ZCG := LinearClosure( ZZZ, CS5, compare_func );;
-CanCompute( ZCG, "RandomMorphismByInteger" );
+T := TerminalCategoryWithMultipleObjects( );
+#! TerminalCategoryWithMultipleObjects( )
+CanCompute( T, "RandomObjectByInteger" );
+#! false
+CanCompute( T, "RandomMorphismByInteger" );
+#! false
+CanCompute( Ts, "RandomMorphismWithFixedSourceAndRangeByInteger" );
 #! true
-obj2 := RandomObjectByInteger( ZCG, 1 );
-#! LinearClosureObject(*)
-RandomMorphismByInteger( ZCG, 1 );;
-RandomMorphismWithFixedRangeByInteger( ZCG, obj2, 1 );;
-RandomMorphismWithFixedSourceAndRangeByInteger( ZCG, obj2, obj2, 1 );;
+obj1 := InitialObject(T);
+#! <A zero object in TerminalCategoryWithMultipleObjects( )>
+obj2 := TerminalObject(T);
+#! <A zero object in TerminalCategoryWithMultipleObjects( )>
+IsEqualForObjects( obj1, obj2 );
+#! false
+RandomMorphismWithFixedSourceAndRangeByInteger(T, obj1, obj2, 1);
+#! <A zero, isomorphism in TerminalCategoryWithMultipleObjects( )>
+D := FiniteSkeletalDiscreteCategory( [ 1 .. 10 ] );
+#! FiniteSkeletalDiscreteCategory( [ 1 .. 10 ] )
+obj3 := RandomObjectByInteger( D, 1 );
+#! <An object in FiniteSkeletalDiscreteCategory( [ 1 .. 10 ] )>
+HasIsEquippedWithHomomorphismStructure( D ) and IsEquippedWithHomomorphismStructure( D );
+#! false
+IsLocallyFiniteCategory( T );
+#! true
+mor1 := RandomMorphismByInteger( D, 1 );
+#! <An identity morphism in FiniteSkeletalDiscreteCategory( [ 1 .. 10 ] )>
+mor2 := RandomMorphismWithFixedRangeByInteger( D, obj3, 1 );
+#! <An identity morphism in FiniteSkeletalDiscreteCategory( [ 1 .. 10 ] )>
 #! @EndExample

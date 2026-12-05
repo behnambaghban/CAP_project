@@ -112,16 +112,6 @@ AddDerivationToCAP( RandomMorphismByInteger,
 
   function( cat, n )
     local S, R, Rcat, Dobj, HSR, mor, i;
-
-    if not (#
-      IsInt( n ) and
-      n >= 0 ) then
-
-      # COVERAGE_IGNORE_NEXT_LINE
-      Error( "the integer passed to 'RandomMorphismByInteger' in ", Name( cat ), " must be a non-negative integer!\n" );
-
-    fi;
-
     Rcat := RangeCategoryOfHomomorphismStructure( cat );
 
     Dobj := DistinguishedObjectOfHomomorphismStructure( cat );
@@ -164,16 +154,6 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
 
   function( cat, S, n )
     local R, Rcat, Dobj, HSR, mor, i;
-
-    if not (#
-      IsInt( n ) and
-      n >= 0 ) then
-
-      # COVERAGE_IGNORE_NEXT_LINE
-      Error( "the integer passed to 'RandomMorphismByInteger' in ", Name( cat ), " must be a non-negative integer!\n" );
-
-    fi;
-
     Rcat := RangeCategoryOfHomomorphismStructure( cat );
 
     Dobj := DistinguishedObjectOfHomomorphismStructure( cat );
@@ -215,16 +195,6 @@ AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
 
   function( cat, R, n )
     local S, Rcat, Dobj, HSR, mor, i;
-
-    if not (#
-      IsInt( n ) and
-      n >= 0 ) then
-
-      # COVERAGE_IGNORE_NEXT_LINE
-      Error( "the integer passed to 'RandomMorphismByInteger' in ", Name( cat ), " must be a non-negative integer!\n" );
-
-    fi;
-
     Rcat := RangeCategoryOfHomomorphismStructure( cat );
 
     Dobj := DistinguishedObjectOfHomomorphismStructure( cat );

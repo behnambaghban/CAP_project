@@ -28,7 +28,7 @@ CanCompute( T, "RandomObjectByInteger" );
 #! false
 CanCompute( T, "RandomMorphismByInteger" );
 #! false
-CanCompute( Ts, "RandomMorphismWithFixedSourceAndRangeByInteger" );
+CanCompute( T, "RandomMorphismWithFixedSourceAndRangeByInteger" );
 #! true
 obj1 := InitialObject(T);
 #! <A zero object in TerminalCategoryWithMultipleObjects( )>

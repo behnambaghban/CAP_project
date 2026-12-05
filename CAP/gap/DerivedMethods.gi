@@ -169,6 +169,116 @@ end : CategoryFilter := IsFiniteCategory );
 
 ###########################
 ##
+## Random Methods in a locally finite category with Morphisms of External Hom and Random Object
+##
+###########################
+
+##
+AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
+        "RandomMorphismWithFixedSourceAndRangeByInteger and MorphismsOfExternalHom",
+        [ [ MorphismsOfExternalHom, 1 ],
+          [ IsHomSetInhabited, 1 ] ],
+        
+  function( cat, S, R, n )
+    
+    if not IsHomSetInhabited( S, R ) then
+      
+      Error( "ExternalHom of given objects is not inhabited" );
+      
+    else
+      
+      return Random( MorphismsOfExternalHom( cat, S, R ) );
+      
+    fi;
+    
+end : CategoryFilter := IsLocallyFiniteCategory );
+
+##
+AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
+        "RandomMorphismWithFixedSourceByInteger using RandomObjectByInteger and MorphismsOfExternalHom",
+        [ [ RandomObjectByInteger, 2 ],
+          [ IsHomSetInhabited, 2 ],
+          [ IdentityMorphism, 1 ],
+          [ MorphismsOfExternalHom, 2 ] ],
+        
+  function( cat, S, n )
+    local R, i;
+      
+    for i in [ 0 .. n ] do
+        
+      R := RandomObjectByInteger( cat, n );
+        
+      if IsHomSetInhabited( S, R ) then
+    
+        return Random( MorphismsOfExternalHom( cat, S, R ) );
+          
+      fi;
+      
+    od;
+        
+    return IdentityMorphism( S );
+
+end : CategoryFilter := IsLocallyFiniteCategory );
+
+##
+AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
+        "RandomMorphismWithFixedSourceByInteger using RandomObjectByInteger and MorphismsOfExternalHom",
+        [ [ RandomObjectByInteger, 2 ],
+          [ IsHomSetInhabited, 2 ],
+          [ IdentityMorphism, 1 ],
+          [ MorphismsOfExternalHom, 2 ] ],
+        
+  function( cat, R, n )
+    local S, i;
+      
+    for i in [ 0 .. n ] do
+        
+      S := RandomObjectByInteger( cat, n );
+        
+      if IsHomSetInhabited( S, R ) then
+    
+        return Random( MorphismsOfExternalHom( cat, S, R ) );
+          
+      fi;
+      
+    od;
+        
+    return IdentityMorphism( R );
+
+end : CategoryFilter := IsLocallyFiniteCategory );
+
+##
+AddDerivationToCAP( RandomMorphismByInteger,
+        "RandomMorphismWithFixedSourceByInteger using RandomObjectByInteger and MorphismsOfExternalHom",
+        [ [ RandomObjectByInteger, 5 ],
+          [ IsHomSetInhabited, 2 ],
+          [ MorphismsOfExternalHom, 3 ] ],
+        
+  function( cat, n )
+    local S, R, i;
+      
+    for i in [ 0 .. n ] do
+        
+      S := RandomObjectByInteger( cat, n );
+      
+      R := RandomObjectByInteger( cat, n );
+        
+      if IsHomSetInhabited( S, R ) then
+    
+        return Random( MorphismsOfExternalHom( cat, S, R ) );
+          
+      fi;
+      
+    od;
+    
+    S := RandomObjectByInteger( cat, n );
+    
+    return Random( MorphismsOfExternalHom( cat, S, S ) );
+
+end : CategoryFilter := IsLocallyFiniteCategory );
+
+###########################
+##
 ## For a Category Equipped With Homomorphism Structure and RandomMorphism Methods in the Range Category
 ##
 ###########################

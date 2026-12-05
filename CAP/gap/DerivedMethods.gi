@@ -98,11 +98,17 @@ AddDerivationToCAP( RandomMorphismByInteger,
 
 end : CategoryFilter := IsFiniteCategory );
 
+###########################
+##
+## For a Category Equipped With Homomorphism Structure and RandomMorphism Methods in the Range Category
+##
+###########################
+
 ##
 AddDerivationToCAP( RandomMorphismByInteger,
         "RandomMorphismByInteger using RangeCategoryOfHomomorphismStructure",
         [ [ RandomObjectByInteger, 5 ],
-          [ DistinguishedObjectOfHomomorphismStructure, 1],
+          [ DistinguishedObjectOfHomomorphismStructure, 1 ],
           [ HomomorphismStructureOnObjects, 2 ],
           [ IdentityMorphism, 1 ],
           [ IsHomSetInhabited, 2 ],
@@ -145,7 +151,7 @@ end :
 AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
         "RandomMorphismByInteger using RangeCategoryOfHomomorphismStructure",
         [ [ RandomObjectByInteger, 2 ],
-          [ DistinguishedObjectOfHomomorphismStructure, 1],
+          [ DistinguishedObjectOfHomomorphismStructure, 1 ],
           [ HomomorphismStructureOnObjects, 2 ],
           [ IdentityMorphism, 1 ],
           [ IsHomSetInhabited, 2 ],
@@ -186,7 +192,7 @@ end :
 AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
         "RandomMorphismByInteger using RangeCategoryOfHomomorphismStructure",
         [ [ RandomObjectByInteger, 2 ],
-          [ DistinguishedObjectOfHomomorphismStructure, 1],
+          [ DistinguishedObjectOfHomomorphismStructure, 1 ],
           [ HomomorphismStructureOnObjects, 2 ],
           [ IdentityMorphism, 1 ],
           [ IsHomSetInhabited, 2 ],
@@ -226,7 +232,7 @@ end :
 ##
 AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
       "RandomMorphismWithFixedSourceAndRangeByInteger using RangeCategoryOfHomomorphismStructure",
-      [ [ DistinguishedObjectOfHomomorphismStructure, 1],
+      [ [ DistinguishedObjectOfHomomorphismStructure, 1 ],
         [ HomomorphismStructureOnObjects, 1 ],
         [ IsHomSetInhabited, 1 ],
         [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],

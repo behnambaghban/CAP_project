@@ -146,12 +146,19 @@ end : CategoryFilter := IsFiniteCategory );
 
 AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
         "RandomMorphismByInteger using SetOfMorphismsOfFiniteCategory",
-        [ [ SetOfMorphismsOfFiniteCategory, 2 ] ],
+        [ [ SetOfMorphismsOfFiniteCategory, 2 ],
+          [ IsHomSetInhabited, 1 ] ],
         
   function( cat, S, R, n )
     local morphisms, mor;
     
     morphisms := [ ];
+    
+    if not IsHomSetInhabited( S, R ) then
+        
+      Error( "ExternalHom of given objects is not inhabited" );
+        
+    fi;
     
     for mor in SetOfMorphismsOfFiniteCategory( cat ) do
         

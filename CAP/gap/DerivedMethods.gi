@@ -100,48 +100,32 @@ end : CategoryFilter := IsFiniteCategory );
 
 AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
         "RandomMorphismByInteger using SetOfMorphismsOfFiniteCategory",
-        [ [ SetOfMorphismsOfFiniteCategory, 2 ] ],
+        [ [ SetOfMorphismsOfFiniteCategory, 2 ],
+          [ IsEqualForObjects, 1 ] ],
         
   function( cat, S, n )
-    local morphisms, mor;
     
-    morphisms := [ ];
+    return
+      Random(
+        Filtered(
+          SetOfMorphismsOfFiniteCategory( cat ),
+          m -> IsEqualForObjects( cat, S, Source( m ) ) ) );
     
-    for mor in SetOfMorphismsOfFiniteCategory( cat ) do
-        
-        if Source( mor ) = S then
-            
-          Add( morphisms, mor );
-            
-        fi;
-        
-    od;
-    
-    return Random( morphisms );
-
 end : CategoryFilter := IsFiniteCategory );
 
 AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
         "RandomMorphismByInteger using SetOfMorphismsOfFiniteCategory",
-        [ [ SetOfMorphismsOfFiniteCategory, 2 ] ],
+        [ [ SetOfMorphismsOfFiniteCategory, 2 ],
+          [ IsEqualForObjects, 1 ] ],
         
   function( cat, R, n )
-    local morphisms, mor;
-      
-    morphisms := [ ];
     
-    for mor in SetOfMorphismsOfFiniteCategory( cat ) do
-        
-        if Range( mor ) = R then
-            
-          Add( morphisms, mor );
-            
-        fi;
-        
-    od;
+    return
+      Random(
+        Filtered(
+          SetOfMorphismsOfFiniteCategory( cat ),
+          m -> IsEqualForObjects( cat, R, Range( m ) ) ) );
     
-    return Random( morphisms );
-
 end : CategoryFilter := IsFiniteCategory );
 
 AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
@@ -150,9 +134,6 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
           [ IsHomSetInhabited, 1 ] ],
         
   function( cat, S, R, n )
-    local morphisms, mor;
-    
-    morphisms := [ ];
     
     if not IsHomSetInhabited( S, R ) then
         
@@ -160,15 +141,12 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
         
     fi;
     
-    for mor in SetOfMorphismsOfFiniteCategory( cat ) do
-        
-        if Source( mor ) = S and Range( mor ) = R then
-            
-          Add( morphisms, mor );
-            
-        fi;
-        
-    od;
+    return
+      Random(
+        Filtered(
+          SetOfMorphismsOfFiniteCategory( cat ),
+          m -> IsEqualForObjects( cat, R, Range( m ) ) and
+            IsEqualForObjects( cat, S, Range( S ) )) );
     
     return Random( morphisms );
 
@@ -192,11 +170,9 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
       
       Error( "ExternalHom of given objects is not inhabited" );
       
-    else
-      
-      return Random( MorphismsOfExternalHom( cat, S, R ) );
-      
     fi;
+    
+    return Random( MorphismsOfExternalHom( cat, S, R ) );
     
 end : CategoryFilter := IsLocallyFiniteCategory );
 
@@ -442,11 +418,9 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
       
       Error( "ExternalHom of given objects is not inhabited" );
       
-    else
-      
-      mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
-      
     fi;
+    
+    mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
     
     return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( S, R, mor );
     

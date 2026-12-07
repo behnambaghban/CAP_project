@@ -135,7 +135,7 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
         
   function( cat, S, R, n )
     
-    if not IsHomSetInhabited( S, R ) then
+    if not IsHomSetInhabited( cat, S, R ) then
         
       Error( "ExternalHom of given objects is not inhabited" );
         
@@ -166,7 +166,7 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
         
   function( cat, S, R, n )
     
-    if not IsHomSetInhabited( S, R ) then
+    if not IsHomSetInhabited( cat, S, R ) then
       
       Error( "ExternalHom of given objects is not inhabited" );
       
@@ -191,7 +191,7 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
         
       R := RandomObjectByInteger( cat, n );
         
-      if IsHomSetInhabited( S, R ) then
+      if IsHomSetInhabited( cat, S, R ) then
     
         return Random( MorphismsOfExternalHom( cat, S, R ) );
           
@@ -218,7 +218,7 @@ AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
         
       S := RandomObjectByInteger( cat, n );
         
-      if IsHomSetInhabited( S, R ) then
+      if IsHomSetInhabited( cat, S, R ) then
     
         return Random( MorphismsOfExternalHom( cat, S, R ) );
           
@@ -246,7 +246,7 @@ AddDerivationToCAP( RandomMorphismByInteger,
       
       R := RandomObjectByInteger( cat, n );
         
-      if IsHomSetInhabited( S, R ) then
+      if IsHomSetInhabited( cat, S, R ) then
     
         return Random( MorphismsOfExternalHom( cat, S, R ) );
           
@@ -292,7 +292,7 @@ AddDerivationToCAP( RandomMorphismByInteger,
       
       HSR := HomomorphismStructureOnObjects( S, R );
       
-      if IsHomSetInhabited( Dobj, HSR ) then
+      if IsHomSetInhabited( Rcat, Dobj, HSR ) then
         
         mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
         
@@ -339,7 +339,7 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
       
       HSR := HomomorphismStructureOnObjects( S, R );
       
-      if IsHomSetInhabited( Dobj, HSR ) then
+      if IsHomSetInhabited( Rcat, Dobj, HSR ) then
         
         mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
         
@@ -380,7 +380,7 @@ AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
       
       HSR := HomomorphismStructureOnObjects( S, R );
       
-      if IsHomSetInhabited( Dobj, HSR ) then
+      if IsHomSetInhabited( Rcat, Dobj, HSR ) then
         
         mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
         
@@ -414,7 +414,7 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
     
     HSR := HomomorphismStructureOnObjects( S, R );
     
-    if not IsHomSetInhabited( Dobj, HSR ) then
+    if not IsHomSetInhabited( Rcat, Dobj, HSR ) then
       
       Error( "ExternalHom of given objects is not inhabited" );
       

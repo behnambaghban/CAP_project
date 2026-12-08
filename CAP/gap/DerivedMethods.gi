@@ -105,11 +105,8 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
         
   function( cat, S, n )
     
-    return
-      Random(
-        Filtered(
-          SetOfMorphismsOfFiniteCategory( cat ),
-          m -> IsEqualForObjects( cat, S, Source( m ) ) ) );
+    return Random( Filtered( SetOfMorphismsOfFiniteCategory( cat ),
+                      m -> IsEqualForObjects( cat, S, Source( m ) ) ) );
     
 end : CategoryFilter := IsFiniteCategory );
 
@@ -120,11 +117,8 @@ AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
         
   function( cat, R, n )
     
-    return
-      Random(
-        Filtered(
-          SetOfMorphismsOfFiniteCategory( cat ),
-          m -> IsEqualForObjects( cat, R, Range( m ) ) ) );
+    return Random( Filtered( SetOfMorphismsOfFiniteCategory( cat ),
+                      m -> IsEqualForObjects( cat, R, Range( m ) ) ) );
     
 end : CategoryFilter := IsFiniteCategory );
 
@@ -142,12 +136,9 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
         
     fi;
     
-    return
-      Random(
-        Filtered(
-          SetOfMorphismsOfFiniteCategory( cat ),
-          m -> IsEqualForObjects( cat, R, Range( m ) ) and
-            IsEqualForObjects( cat, S, Range( S ) )) );
+    return Random( Filtered( SetOfMorphismsOfFiniteCategory( cat ),
+                      m -> IsEqualForObjects( cat, R, Range( m ) ) and
+                      IsEqualForObjects( cat, S, Range( S ) )) );
 
 end : CategoryFilter := IsFiniteCategory );
 
@@ -232,7 +223,7 @@ end : CategoryFilter := IsLocallyFiniteCategory );
 ##
 AddDerivationToCAP( RandomMorphismByInteger,
         "RandomMorphismWithFixedSourceByInteger using RandomObjectByInteger and MorphismsOfExternalHom",
-        [ [ RandomObjectByInteger, 5 ],
+        [ [ RandomObjectByInteger, 4 ],
           [ IsHomSetInhabited, 2 ],
           [ MorphismsOfExternalHom, 3 ] ],
         
@@ -253,8 +244,6 @@ AddDerivationToCAP( RandomMorphismByInteger,
       
     od;
     
-    S := RandomObjectByInteger( cat, n );
-    
     return Random( MorphismsOfExternalHom( cat, S, S ) );
 
 end : CategoryFilter := IsLocallyFiniteCategory );
@@ -267,8 +256,8 @@ end : CategoryFilter := IsLocallyFiniteCategory );
 
 ##
 AddDerivationToCAP( RandomMorphismByInteger,
-        "RandomMorphismByInteger using RangeCategoryOfHomomorphismStructure",
-        [ [ RandomObjectByInteger, 5 ],
+        "RandomMorphismByInteger using RandomMorphismByInteger in RangeCategoryOfHomomorphismStructure",
+        [ [ RandomObjectByInteger, 4 ],
           [ DistinguishedObjectOfHomomorphismStructure, 1 ],
           [ HomomorphismStructureOnObjects, 3 ],
           [ IsHomSetInhabited, 2, RangeCategoryOfHomomorphismStructure ],
@@ -289,7 +278,7 @@ AddDerivationToCAP( RandomMorphismByInteger,
       
       R := RandomObjectByInteger( cat, n );
       
-      HSR := HomomorphismStructureOnObjects( S, R );
+      HSR := HomomorphismStructureOnObjects( cat, S, R );
       
       if IsHomSetInhabited( Rcat, Dobj, HSR ) then
         
@@ -301,9 +290,7 @@ AddDerivationToCAP( RandomMorphismByInteger,
     
     od;
     
-    S := RandomObjectByInteger( cat, n );
-    
-    HSR := HomomorphismStructureOnObjects( S, R );
+    HSR := HomomorphismStructureOnObjects( cat, S, S );
     
     mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
     
@@ -315,7 +302,7 @@ end :
 
 ##
 AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
-        "RandomMorphismByInteger using RangeCategoryOfHomomorphismStructure",
+        "RandomMorphismByInteger using RandomMorphismByInteger in RangeCategoryOfHomomorphismStructure",
         [ [ RandomObjectByInteger, 2 ],
           [ DistinguishedObjectOfHomomorphismStructure, 1 ],
           [ HomomorphismStructureOnObjects, 2 ],
@@ -336,7 +323,7 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
       
       R := RandomObjectByInteger( cat, n );
       
-      HSR := HomomorphismStructureOnObjects( S, R );
+      HSR := HomomorphismStructureOnObjects( cat, S, R );
       
       if IsHomSetInhabited( Rcat, Dobj, HSR ) then
         
@@ -356,7 +343,7 @@ end :
 
 ##
 AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
-        "RandomMorphismByInteger using RangeCategoryOfHomomorphismStructure",
+        "RandomMorphismByInteger using RandomMorphismByInteger in RangeCategoryOfHomomorphismStructure",
         [ [ RandomObjectByInteger, 2 ],
           [ DistinguishedObjectOfHomomorphismStructure, 1 ],
           [ HomomorphismStructureOnObjects, 2 ],
@@ -377,7 +364,7 @@ AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
       
       S := RandomObjectByInteger( cat, n );
       
-      HSR := HomomorphismStructureOnObjects( S, R );
+      HSR := HomomorphismStructureOnObjects( cat, S, R );
       
       if IsHomSetInhabited( Rcat, Dobj, HSR ) then
         
@@ -397,7 +384,7 @@ end :
 
 ##
 AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
-      "RandomMorphismWithFixedSourceAndRangeByInteger using RangeCategoryOfHomomorphismStructure",
+      "RandomMorphismWithFixedSourceAndRangeByInteger using RandomMorphismByInteger in RangeCategoryOfHomomorphismStructure",
       [ [ DistinguishedObjectOfHomomorphismStructure, 1 ],
         [ HomomorphismStructureOnObjects, 1 ],
         [ IsHomSetInhabited, 1, RangeCategoryOfHomomorphismStructure ],
@@ -411,7 +398,7 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceAndRangeByInteger,
     
     Dobj := DistinguishedObjectOfHomomorphismStructure( cat );
     
-    HSR := HomomorphismStructureOnObjects( S, R );
+    HSR := HomomorphismStructureOnObjects( cat, S, R );
     
     if not IsHomSetInhabited( Rcat, Dobj, HSR ) then
       

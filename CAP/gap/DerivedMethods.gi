@@ -198,8 +198,7 @@ AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
         "RandomMorphismWithFixedSourceByInteger using RandomObjectByInteger and MorphismsOfExternalHom",
         [ [ RandomObjectByInteger, 2 ],
           [ IsHomSetInhabited, 2 ],
-          [ IdentityMorphism, 1 ],
-          [ MorphismsOfExternalHom, 2 ] ],
+          [ MorphismsOfExternalHom, 3 ] ],
         
   function( cat, R, n )
     local S, i;
@@ -216,7 +215,7 @@ AddDerivationToCAP( RandomMorphismWithFixedRangeByInteger,
       
     od;
         
-    return IdentityMorphism( R );
+    return Random( MorphismsOfExternalHom( cat, S, R ) );
 
 end : CategoryFilter := IsLocallyFiniteCategory );
 
@@ -266,31 +265,31 @@ AddDerivationToCAP( RandomMorphismByInteger,
         ],
         
   function( cat, n )
-    local S, R, Rcat, Dobj, HSR, mor, i;
+    local S, R, Rcat, Dobj, HSR, mor, i, Rtmp;
     
     Rcat := RangeCategoryOfHomomorphismStructure( cat );
     
     Dobj := DistinguishedObjectOfHomomorphismStructure( cat );
     
+    S := RandomObjectByInteger( cat, n );
+    
+    R := S;
+        
     for i in [ 0 .. n ] do
       
-      S := RandomObjectByInteger( cat, n );
+      Rtmp := RandomObjectByInteger( cat, n );
       
-      R := RandomObjectByInteger( cat, n );
-      
-      HSR := HomomorphismStructureOnObjects( cat, S, R );
+      HSR := HomomorphismStructureOnObjects( cat, S, Rtmp );
       
       if IsHomSetInhabited( Rcat, Dobj, HSR ) then
         
-        mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
-        
-        return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( S, R, mor );
-        
+        R := Rtmp;
+          
       fi;
     
     od;
     
-    HSR := HomomorphismStructureOnObjects( cat, S, S );
+    HSR := HomomorphismStructureOnObjects( cat, S, R );
     
     mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
     
@@ -305,11 +304,10 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
         "RandomMorphismByInteger using RandomMorphismByInteger in RangeCategoryOfHomomorphismStructure",
         [ [ RandomObjectByInteger, 2 ],
           [ DistinguishedObjectOfHomomorphismStructure, 1 ],
-          [ HomomorphismStructureOnObjects, 2 ],
-          [ IdentityMorphism, 1 ],
+          [ HomomorphismStructureOnObjects, 3 ],
           [ IsHomSetInhabited, 2, RangeCategoryOfHomomorphismStructure ],
-          [ RandomMorphismWithFixedSourceAndRangeByInteger, 2, RangeCategoryOfHomomorphismStructure ],
-          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 2 ],
+          [ RandomMorphismWithFixedSourceAndRangeByInteger, 3, RangeCategoryOfHomomorphismStructure ],
+          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 3 ],
         ],
         
   function( cat, S, n )
@@ -335,7 +333,11 @@ AddDerivationToCAP( RandomMorphismWithFixedSourceByInteger,
       
     od;
     
-    return IdentityMorphism( S );
+    HSR := HomomorphismStructureOnObjects( cat, S, R );
+    
+    mor := RandomMorphismWithFixedSourceAndRangeByInteger( Rcat, Dobj, HSR, n );
+    
+    return InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism( S, S, mor );
     
 end :
     CategoryGetters := rec( Rcat := RangeCategoryOfHomomorphismStructure ),

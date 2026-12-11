@@ -256,12 +256,12 @@ end : CategoryFilter := IsLocallyFiniteCategory );
 ##
 AddDerivationToCAP( RandomMorphismByInteger,
         "RandomMorphismByInteger using RandomMorphismByInteger in RangeCategoryOfHomomorphismStructure",
-        [ [ RandomObjectByInteger, 4 ],
+        [ [ RandomObjectByInteger, 3 ],
           [ DistinguishedObjectOfHomomorphismStructure, 1 ],
           [ HomomorphismStructureOnObjects, 3 ],
           [ IsHomSetInhabited, 2, RangeCategoryOfHomomorphismStructure ],
-          [ RandomMorphismWithFixedSourceAndRangeByInteger, 3, RangeCategoryOfHomomorphismStructure ],
-          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 3 ],
+          [ RandomMorphismWithFixedSourceAndRangeByInteger, 1, RangeCategoryOfHomomorphismStructure ],
+          [ InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism, 1 ],
         ],
         
   function( cat, n )
@@ -285,6 +285,8 @@ AddDerivationToCAP( RandomMorphismByInteger,
         
         R := Rtmp;
           
+        break;
+        
       fi;
     
     od;
